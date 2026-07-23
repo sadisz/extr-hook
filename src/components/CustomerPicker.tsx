@@ -47,7 +47,7 @@ export default function CustomerPicker(props: StateProps) {
             return data().length;
         },
         getScrollElement: () => parentRef,
-        // 72px card height + 8px gap
+        // 72px card height + 8px gap = 80px total row slot
         estimateSize: () => 80,
         overscan: 5,
     });
@@ -91,24 +91,33 @@ export default function CustomerPicker(props: StateProps) {
                             {(virtualRow) => {
                                 const customer = () => data()[virtualRow.index];
                                 return (
-                                    <div
-                                        style={{
-                                            position: "absolute",
-                                            top: 0,
-                                            left: 0,
-                                            width: "100%",
-                                            height: "72px",
-                                            transform: `translateY(${virtualRow.start}px)`,
-                                        }}
-                                    >
-                                        <CSPickerCard
-                                            cus_name={customer().name}
-                                            cus_contact={customer().contact}
-                                            cus_token={String(customer().uid)}
-                                            cus_platform={customer().platform}
-                                            onPick={props.onPick}
-                                        />
-                                    </div>
+                                    /* CRITICAL FIX: Only render if the customer exists in the new filtered array */
+                                    <Show when={customer()}>
+                                        {(cust) => (
+                                            <div
+                                                style={{
+                                                    position: "absolute",
+                                                    top: 0,
+                                                    left: 0,
+                                                    width: "100%",
+                                                    // Map height to the size TanStack expects (80px)
+                                                    height: `${virtualRow.size}px`,
+                                                    transform: `translateY(${virtualRow.start}px)`,
+                                                }}
+                                            >
+                                                {/* Enforce your 72px visual card size here so the 8px acts as a gap */}
+                                                <div class="h-18">
+                                                    <CSPickerCard
+                                                        cus_name={cust().name}
+                                                        cus_contact={cust().contact}
+                                                        cus_token={String(cust().uid)}
+                                                        cus_platform={cust().platform}
+                                                        onPick={props.onPick}
+                                                    />
+                                                </div>
+                                            </div>
+                                        )}
+                                    </Show>
                                 );
                             }}
                         </For>
