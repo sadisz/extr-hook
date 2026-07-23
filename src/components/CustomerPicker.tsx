@@ -108,10 +108,10 @@ export default function CustomerPicker(props: StateProps) {
                                                 {/* Enforce your 72px visual card size here so the 8px acts as a gap */}
                                                 <div class="h-18">
                                                     <CSPickerCard
-                                                        cus_name={cust().name}
-                                                        cus_contact={cust().contact}
-                                                        cus_token={String(cust().uid)}
-                                                        cus_platform={cust().platform}
+                                                        cus_name={cust()?.name ?? ""}
+                                                        cus_contact={cust()?.contact ?? ""}
+                                                        cus_token={String(cust()?.uid ?? "")}
+                                                        cus_platform={cust()?.platform ?? ""}
                                                         onPick={props.onPick}
                                                     />
                                                 </div>
