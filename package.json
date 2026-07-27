@@ -1,0 +1,41 @@
+{
+  "name": "hook",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8000 --host",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lottiefiles/dotlottie-solid": "^0.6.23",
+    "@solidjs/router": "^0.16.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "@tanstack/solid-virtual": "^3.13.30",
+    "axios": "^1.17.0",
+    "crypto-js": "^4.2.0",
+    "echarts": "^6.1.0",
+    "lucide-solid": "^1.17.0",
+    "solid-js": "^1.9.12",
+    "solid-transition-group": "^0.3.0",
+    "ssh2-sftp-client": "^12.1.1",
+    "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^24.12.3",
+    "@types/ssh2-sftp-client": "^9.0.6",
+    "basic-ftp": "^6.0.1",
+    "cli-progress": "^3.12.0",
+    "daisyui": "^5.5.23",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12",
+    "vite-plugin-solid": "^2.11.12"
+  },
+  "allowScripts": {
+    "cpu-features@0.0.10": true,
+    "ssh2@1.17.0": true,
+    "sharp@0.34.5": true
+  }
+}
