@@ -47,7 +47,7 @@ export const ProfileCard = (props: ProfileCardProps) => {
             const d = Math.floor(distance / (1000 * 60 * 60 * 24));
             const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const isExpired = d < 7 ? 1 : 0;
+            const isExpired = d < 3 ? 1 : 0;
 
             return { d, h, m, isExpired };
         };
@@ -88,7 +88,7 @@ export const ProfileCard = (props: ProfileCardProps) => {
                                 classList={{
                                     "bg-orange-200 text-orange-900": ts().isExpired === 1,
                                     "bg-red-200 text-red-900 font-bold": ts().isExpired === 2,
-                                    "bg-blue-200 text-blue-900": ts().isExpired === 0,
+                                    "bg-green-200 text-green-900": ts().isExpired === 0,
                                 }}
                             >
                                 {fx_date() === "None" ? (
