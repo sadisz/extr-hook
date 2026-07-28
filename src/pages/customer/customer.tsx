@@ -31,6 +31,13 @@ const Customer = () => {
     const layout = useScreen({ xs: 1, sm: 2, 'xl': 3 }, 1);
     const xcustomer = () => customerData() || [];
 
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
+
     const xz = createMemo(() => {
         const query = search().trim().toLowerCase();
 
@@ -217,9 +224,10 @@ const Customer = () => {
                                                     "hover:bg-base-content/5 border border-transparent":
                                                         sortBy() !== option,
                                                 }}
-                                                onClick={() =>
-                                                    setSortBy(option)
-                                                }
+                                                onClick={() => {
+                                                    setSortBy(option);
+                                                    closeDropdown();
+                                                }}
                                             >
                                                 <span class="relative z-10">{option}</span>
                                             </button>

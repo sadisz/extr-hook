@@ -54,6 +54,13 @@ const AddProfiles = (props: ProfilesProps) => {
 
     const { setTransactionData } = useHook();
 
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
+
 
     const addProfile = async () => {
 
@@ -270,7 +277,10 @@ const AddProfiles = (props: ProfilesProps) => {
                                                 {(p) => (
                                                     <li>
                                                         <div
-                                                            onClick={() => setPlatform(p)}
+                                                            onClick={() => {
+                                                                setPlatform(p);
+                                                                closeDropdown();
+                                                            }}
                                                             class="truncate"
                                                             classList={{
                                                                 "menu-active font-semibold": platform() === p,

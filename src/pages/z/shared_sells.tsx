@@ -1,5 +1,5 @@
 import { ChevronDown, CircleAlert, Search } from "lucide-solid";
-import { createEffect, createMemo, createSignal, For, onMount, Show } from "solid-js";
+import { createMemo, createSignal, For, onMount, Show } from "solid-js";
 import { useZContext } from "./ZContext";
 import { useHook } from "../../context/HookProvider";
 import XWindowVirtualizer from "../../components/XWindowVirtualizer";
@@ -45,6 +45,13 @@ const SharedSells = (props: SharedSellsCardProps) => {
     const { customerData } = useHook();
 
     const { stockData, sharedSells, profiles, setProfiles, setSharedSells, setStockData } = useZContext();
+
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
 
     const data = createMemo(() => {
         const rawd = sharedSells() || [];
@@ -181,10 +188,6 @@ const SharedSells = (props: SharedSellsCardProps) => {
         return rd;
     });
 
-    createEffect(() => {
-        console.log("Shared Sells Data:", data());
-    });
-
     const filterTypes = ["All Types", "Expire Soon", "Expired"];
     const filterPlatform = ["All Profiles", "Free Slot", "Pre-Sell"];
 
@@ -289,9 +292,10 @@ const SharedSells = (props: SharedSellsCardProps) => {
                                                         "hover:bg-base-content/5 border border-transparent":
                                                             filterType() !== type,
                                                     }}
-                                                    onClick={() =>
-                                                        setFilterType(type)
-                                                    }
+                                                    onClick={() => {
+                                                        setFilterType(type);
+                                                        closeDropdown();
+                                                    }}
                                                 >
                                                     <span class="relative z-10">{type}</span>
                                                 </button>
@@ -331,9 +335,10 @@ const SharedSells = (props: SharedSellsCardProps) => {
                                                         "hover:bg-base-content/5 border border-transparent":
                                                             filterPM() !== platform,
                                                     }}
-                                                    onClick={() =>
-                                                        setFilterPM(platform)
-                                                    }
+                                                    onClick={() => {
+                                                        setFilterPM(platform);
+                                                        closeDropdown();
+                                                    }}
                                                 >
                                                     <span class="relative z-10">{platform}</span>
                                                 </button>

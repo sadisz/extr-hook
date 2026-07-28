@@ -137,6 +137,8 @@ const AddStock = (props: {
 
         setLoading(1);
 
+        
+
         try {
             const response = await axios.post('/api/prod.php?k=add-stock', {
                 accid: props.accid,

@@ -35,8 +35,12 @@ const Sells = (props: sellsProps) => {
 
     const { customerData } = useHook();
 
-
-
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
 
     const data = createMemo(() => {
         const rawd = props.type === "Full" ? sells() : proSells();
@@ -238,9 +242,10 @@ const Sells = (props: sellsProps) => {
                                                         "hover:bg-base-content/5 border border-transparent":
                                                             filterType() !== type,
                                                     }}
-                                                    onClick={() =>
-                                                        setFilterType(type)
-                                                    }
+                                                    onClick={() => {
+                                                        setFilterType(type);
+                                                        closeDropdown();
+                                                    }}
                                                 >
                                                     <span class="relative z-10">{type}</span>
                                                 </button>
@@ -280,9 +285,10 @@ const Sells = (props: sellsProps) => {
                                                         "hover:bg-base-content/5 border border-transparent":
                                                             filterPM() !== platform,
                                                     }}
-                                                    onClick={() =>
-                                                        setFilterPM(platform)
-                                                    }
+                                                    onClick={() => {
+                                                        setFilterPM(platform);
+                                                        closeDropdown();
+                                                    }}
                                                 >
                                                     <span class="relative z-10">{platform}</span>
                                                 </button>

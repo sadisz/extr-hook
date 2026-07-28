@@ -37,6 +37,13 @@ const Transactions = () => {
         return categories.filter(cat => cat.cat_type === type);
     });
 
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
+
     const [showAddTransactionModal, setShowAddTransactionModal] = createSignal(false);
     const [showEditTransactionModal, setShowEditTransactionModal] = createSignal({ uid: "", show: false });
     const [showDeleteModal, setShowDeleteModal] = createSignal({ uid: "", show: false });
@@ -199,12 +206,13 @@ const Transactions = () => {
                                                         "hover:bg-base-content/5 border border-transparent":
                                                             filter().type !== type,
                                                     }}
-                                                    onClick={() =>
+                                                    onClick={() => {
                                                         setFilter({
                                                             category: "all",
                                                             type: type as "all" | "income" | "expense",
-                                                        })
-                                                    }
+                                                        });
+                                                        closeDropdown();
+                                                    }}
                                                 >
                                                     <span class="relative z-10">
                                                         {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -252,12 +260,13 @@ const Transactions = () => {
                                             "hover:bg-base-content/5 border border-transparent":
                                                 filter().category !== "all",
                                         }}
-                                        onClick={() =>
+                                        onClick={() => {
                                             setFilter({
                                                 ...filter(),
                                                 category: "all",
-                                            })
-                                        }
+                                            });
+                                            closeDropdown();
+                                        }}
                                     >
                                         <span class="relative z-10">All Categories</span>
                                     </button>

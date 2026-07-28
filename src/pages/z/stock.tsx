@@ -23,7 +23,6 @@ const Stock = (props: StockProps) => {
         window.scrollTo(0, 0);
     });
 
-
     const [search, setSearch] = createSignal("");
     const [filterType, setFilterType] = createSignal("All Types");
     const [filterPM, setFilterPM] = createSignal("All PM");
@@ -47,6 +46,13 @@ const Stock = (props: StockProps) => {
 
     const { prod_data, stockData, setStockData, setSells, setProSells, setSharedSells, setProfiles } = useZContext();
     const layout = useScreen({ xs: 1, sm: 2, 'xl': 3 }, 1);
+
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
 
 
     const xstock = createMemo(() => {
@@ -278,9 +284,10 @@ const Stock = (props: StockProps) => {
                                                         "hover:bg-base-content/5 border border-transparent":
                                                             filterType() !== type,
                                                     }}
-                                                    onClick={() =>
-                                                        setFilterType(type)
-                                                    }
+                                                    onClick={() => {
+                                                        setFilterType(type);
+                                                        closeDropdown();
+                                                    }}
                                                 >
                                                     <span class="relative z-10">{type}</span>
                                                 </button>
@@ -320,9 +327,10 @@ const Stock = (props: StockProps) => {
                                                         "hover:bg-base-content/5 border border-transparent":
                                                             filterPM() !== pm,
                                                     }}
-                                                    onClick={() =>
-                                                        setFilterPM(pm)
-                                                    }
+                                                    onClick={() => {
+                                                        setFilterPM(pm);
+                                                        closeDropdown();
+                                                    }}
                                                 >
                                                     <span class="relative z-10">{pm}</span>
                                                 </button>

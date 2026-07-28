@@ -8,6 +8,13 @@ const Stock = () => {
     const [search, setSearch] = createSignal("");
     const [filter, setFilter] = createSignal("All Platforms");
 
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
+
 
     return (
         <>
@@ -66,9 +73,10 @@ const Stock = () => {
                                             "hover:bg-base-content/5 border border-transparent":
                                                 filter() !== "All Platforms",
                                         }}
-                                        onClick={() =>
-                                            setFilter("All Platforms")
-                                        }
+                                        onClick={() => {
+                                            setFilter("All Platforms");
+                                            closeDropdown();
+                                        }}
                                     >
                                         <span class="relative z-10">All Platforms</span>
                                     </button>

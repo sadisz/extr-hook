@@ -59,6 +59,8 @@ const EditProduct = (props: EditProductProps) => {
         });
     }
 
+    
+
 
 
     let sc!: HTMLDivElement;

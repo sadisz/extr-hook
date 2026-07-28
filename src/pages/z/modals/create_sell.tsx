@@ -67,6 +67,12 @@ const CreateSell = (props: {
         setPrice(props.price ?? "");
     })
 
+    const closeDropdown = () => {
+        const elem = document.activeElement;
+        if (elem instanceof HTMLElement) {
+            elem.blur();
+        }
+    };
 
     const { setTransactionData } = useHook();
 
@@ -306,7 +312,10 @@ const CreateSell = (props: {
                                                         {(p) => (
                                                             <li>
                                                                 <div
-                                                                    onClick={() => setPlatform(p)}
+                                                                    onClick={() => {
+                                                                        setPlatform(p);
+                                                                        closeDropdown();
+                                                                    }}
                                                                     class="truncate"
                                                                     classList={{
                                                                         "menu-active font-semibold": platform() === p,
