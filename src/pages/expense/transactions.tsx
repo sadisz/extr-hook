@@ -304,11 +304,13 @@ const Transactions = () => {
 
 
 
-                                                onClick={() =>
+                                                onClick={() => {
+                                                    closeDropdown();
                                                     setFilter({
                                                         ...filter(),
                                                         category: cat.uid,
                                                     })
+                                                }
                                                 }
                                             >
                                                 <span class="relative z-10">{cat.cat_name}</span>
