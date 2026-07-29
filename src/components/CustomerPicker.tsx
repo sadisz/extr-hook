@@ -1,7 +1,7 @@
 import { Search } from "lucide-solid";
-import { createMemo, createSignal, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
+import { createVirtualizer } from "@tanstack/solid-virtual";
 import CSPickerCard from "./CSPickerCard";
-import WindowVirtualizer from "./WindowVirtualizer";
 import { useHook } from "../context/HookProvider";
 
 interface StateProps {
@@ -10,8 +10,9 @@ interface StateProps {
 
 export default function CustomerPicker(props: StateProps) {
     const { customerData } = useHook();
-
     const [search, setSearch] = createSignal("");
+
+    let parentRef!: HTMLDivElement;
 
     const data = createMemo(() => {
         const rawData = customerData() ?? [];
@@ -41,14 +42,25 @@ export default function CustomerPicker(props: StateProps) {
         });
     });
 
+    const virtualizer = createVirtualizer({
+        get count() {
+            return data().length;
+        },
+        getScrollElement: () => parentRef,
+        // 72px card height + 8px gap
+        estimateSize: () => 80,
+        overscan: 5,
+    });
+
     return (
         <>
-
             <div class="flex flex-row lg:gap-1 gap-2 w-full mb-3">
                 <span class="input border border-base-content/8 w-full outline-none rounded-full shadow-none">
                     <Search class="h-5 w-5" />
-                    <input type="text"
-                        placeholder="Search" class="grow"
+                    <input
+                        type="text"
+                        placeholder="Search"
+                        class="grow"
                         value={search()}
                         onInput={(e) => setSearch(e.currentTarget.value)}
                     />
@@ -56,7 +68,10 @@ export default function CustomerPicker(props: StateProps) {
                 </span>
             </div>
 
-            <div class="max-h-[55vh] min-h-[55vh] overflow-y-auto no-scrollbar">
+            <div
+                ref={parentRef}
+                class="max-h-[55vh] min-h-[55vh] overflow-y-auto scrollbar-hide"
+            >
                 <Show
                     when={data().length > 0}
                     fallback={
@@ -65,23 +80,39 @@ export default function CustomerPicker(props: StateProps) {
                         </div>
                     }
                 >
-                    <WindowVirtualizer
-                        arr={data()}
-                        columnCount={1}
-                        cardHeight={72}
-                        gap={8}
-                        PT={0}
+                    <div
+                        style={{
+                            height: `${virtualizer.getTotalSize()}px`,
+                            width: "100%",
+                            position: "relative",
+                        }}
                     >
-                        {(customer) => (
-                            <CSPickerCard
-                                cus_name={customer.name}
-                                cus_contact={customer.contact}
-                                cus_token={String(customer.uid)}
-                                cus_platform={customer.platform}
-                                onPick={props.onPick}
-                            />
-                        )}
-                    </WindowVirtualizer>
+                        <For each={virtualizer.getVirtualItems()}>
+                            {(virtualRow) => {
+                                const customer = () => data()[virtualRow.index];
+                                return (
+                                    <div
+                                        style={{
+                                            position: "absolute",
+                                            top: 0,
+                                            left: 0,
+                                            width: "100%",
+                                            height: "72px",
+                                            transform: `translateY(${virtualRow.start}px)`,
+                                        }}
+                                    >
+                                        <CSPickerCard
+                                            cus_name={customer().name}
+                                            cus_contact={customer().contact}
+                                            cus_token={String(customer().uid)}
+                                            cus_platform={customer().platform}
+                                            onPick={props.onPick}
+                                        />
+                                    </div>
+                                );
+                            }}
+                        </For>
+                    </div>
                 </Show>
             </div>
         </>

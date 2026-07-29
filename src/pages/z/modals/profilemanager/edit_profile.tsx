@@ -22,9 +22,9 @@ const EditProfiles = (props: ProfilesProps) => {
 
     const [loading, setLoading] = createSignal(0);
     const [errorMessage, setErrorMessage] = createSignal("");
+    const platforms = ["WhatsApp", "Telegram", "Instagram", "Facebook", "Website", "Others"];
+    const [platform, setPlatform] = createSignal(platforms[0]);
 
-    const [platform, setPlatform] = createSignal("WhatsApp");
-    const platforms = ["Telegram", "WhatsApp", "Instagram", "Facebook", "Website", "Others"];
 
     const [price, setPrice] = createSignal("");
     const [duration, setDuration] = createSignal("30");
@@ -187,9 +187,10 @@ const EditProfiles = (props: ProfilesProps) => {
                         </button>
                     </div>
                     <CustomerPicker
-                        onPick={(token, name) => {
+                        onPick={(token, name, platform) => {
                             setCustomer(name);
                             setCustomerToken(token);
+                            setPlatform(platform);
                             setCustomerPicker(false);
                         }}
                     />

@@ -22,7 +22,7 @@ const EditSell = (props: {
     const [errorMessage, setErrorMessage] = createSignal("");
     const { customerData } = useHook();
 
-    const platforms = ["Telegram", "WhatsApp", "Instagram", "Facebook", "Website", "Others"];
+    const platforms = ["WhatsApp", "Telegram", "Instagram", "Facebook", "Website", "Others"];
     const cs = () => customerData().find((c: any) => c.uid === Number(props.cs_token));
 
     const [platform, setPlatform] = createSignal(platforms[0]);
@@ -152,9 +152,10 @@ const EditSell = (props: {
                             </button>
                         </div>
                         <CustomerPicker
-                            onPick={(token, name) => {
+                            onPick={(token, name, platform) => {
                                 setCustomer(name);
                                 setCustomerToken(token);
+                                setPlatform(platform);
                                 setCustomerPicker(false);
                             }}
                         />

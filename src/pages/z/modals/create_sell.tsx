@@ -25,7 +25,7 @@ const CreateSell = (props: {
     const [errorMessage, setErrorMessage] = createSignal("");
 
     const tabs = ["Full", "Shared"];
-    const platforms = ["Telegram", "WhatsApp", "Instagram", "Facebook", "Website", "Others"];
+    const platforms = ["WhatsApp", "Telegram", "Instagram", "Facebook", "Website", "Others"];
 
     const [platform, setPlatform] = createSignal(platforms[0]);
 
@@ -168,9 +168,10 @@ const CreateSell = (props: {
                             </button>
                         </div>
                         <CustomerPicker
-                            onPick={(token, name) => {
+                            onPick={(token, name, platform) => {
                                 setCustomer(name);
                                 setCustomerToken(token);
+                                setPlatform(platform);
                                 setCustomerPicker(false);
                             }}
                         />
